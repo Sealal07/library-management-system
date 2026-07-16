@@ -68,7 +68,13 @@ class Library:
         available = sum(1 for b in self.books if b.is_available)
         borrowed = total - available
 
-        # Добавляем статистику по авторам
+        # Статистика по годам (из первой ветки)
+        genres = {}
+        for book in self.books:
+            decade = (book.year // 10) * 10
+            genres[f"{decade}s"] = genres.get(f"{decade}s", 0) + 1
+
+        # Статистика по авторам (из второй ветки)
         authors = {}
         for book in self.books:
             authors[book.author] = authors.get(book.author, 0) + 1
@@ -85,5 +91,6 @@ class Library:
             'borrowed': borrowed,
             'average_rating': avg_rating,
             'opened': self.__opened_at.strftime("%Y-%m-%d %H:%M"),
-            'most_prolific_author': most_prolific  # новое поле
+            'genres': genres,  # из первой ветки
+            'most_prolific_author': most_prolific  # из второй ветки
         }
